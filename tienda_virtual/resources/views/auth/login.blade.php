@@ -1,0 +1,41 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="min-h-[80vh] flex items-center justify-center p-6 relative">
+    <div class="relative w-full max-w-md bg-white/90 backdrop-blur-sm border border-[#f0dfc8] rounded-[2.5rem] p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.05)]">
+        
+        <div class="text-center mb-8">
+            <h2 class="font-serif text-3xl tracking-wide text-[#4c3300]">Bienvenido de nuevo</h2>
+            <p class="text-[10px] font-bold tracking-widest text-[#d98c8c] uppercase mt-2">Kiddy Shop</p>
+        </div>
+
+        <form method="POST" action="{{ route('login.post') }}" class="flex flex-col gap-4">
+            @csrf
+
+            <div class="flex flex-col gap-1.5">
+                <label for="email" class="text-[10px] font-bold tracking-widest text-[#7a5c3e] uppercase pl-2">Correo electrónico</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                    class="w-full border border-[#f0dfc8] bg-[#faf0e6] rounded-full px-5 py-3 text-sm text-[#4c3300] focus:outline-none focus:border-[#d98c8c] focus:ring-2 focus:ring-[#d98c8c]/20 transition-all">
+                @error('email') <span class="text-xs text-red-500 pl-2">{{ $message }}</span> @enderror
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label for="password" class="text-[10px] font-bold tracking-widest text-[#7a5c3e] uppercase pl-2">Contraseña</label>
+                <input id="password" type="password" name="password" required
+                    class="w-full border border-[#f0dfc8] bg-[#faf0e6] rounded-full px-5 py-3 text-sm text-[#4c3300] focus:outline-none focus:border-[#d98c8c] focus:ring-2 focus:ring-[#d98c8c]/20 transition-all">
+                @error('password') <span class="text-xs text-red-500 pl-2">{{ $message }}</span> @enderror
+            </div>
+
+            <button type="submit" class="w-full bg-[#4c3300] hover:bg-[#3a2600] text-[#faf0e6] text-xs font-bold tracking-widest uppercase px-8 py-4 rounded-full transition-all duration-300 mt-4 active:scale-95 shadow-lg hover:shadow-xl">
+                Entrar a mi cuenta
+            </button>
+
+            <div class="text-center mt-2">
+                <a href="{{ route('register') }}" class="text-xs text-[#7a5c3e] hover:text-[#d98c8c] transition-colors">
+                    ¿No tenés cuenta? <span class="font-bold underline underline-offset-4">Registrate acá</span>
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
